@@ -9,7 +9,8 @@ It predicts machine failure probability and assigns a maintenance priority: LOW,
 ## 2. Application Screenshots
 
 ### UI-01: Input Form
-![Input Form](evidence/step6/UI-01-input-form.png)
+<img width="348" height="611" alt="image" src="https://github.com/user-attachments/assets/6ea81054-7a8b-4159-b1c1-aace8dea03bd" />
+
 
 ### UI-02: Normal Prediction
 ![Normal Prediction](evidence/step6/UI-02-normal-prediction.png)
