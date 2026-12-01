@@ -36,6 +36,10 @@ test_s1_07_nan_and_inf_rejected (test_step1_contract.TestStep1Contract.test_s1_0
 S1-07 (Expected Rejection): NaN and +/-Inf raise ValueError. ... ok
 test_s1_08_starter_fixture_csv_validation (test_step1_contract.TestStep1Contract.test_s1_08_starter_fixture_csv_validation)
 S1-08: Starter CSV fixture produces 5 valid passes, 6 expected rejections, 0 unexpected failures. ... ok
+test_end_to_end_parity_multiple_step4_rows (test_step6_comprehensive.TestANNToFuzzyParity.test_end_to_end_parity_multiple_step4_rows) ... ok
+test_corrupted_weights_and_invalid_norm_json (test_step6_comprehensive.TestCorruptedFilesAndRecovery.test_corrupted_weights_and_invalid_norm_json) ... ok
+test_all_11_rules_can_fire_and_no_uncovered_grid_points (test_step6_comprehensive.TestFuzzyRuleCoverageAndRobustness.test_all_11_rules_can_fire_and_no_uncovered_grid_points) ... ok
+test_oracle_parity_across_risk_spectrum (test_step6_comprehensive.TestIndependentFuzzyOracle.test_oracle_parity_across_risk_spectrum) ... ok
 test_both_out_of_range_raises (test_step6_reference_and_ui.TestT09bBoundaryEnforcement.test_both_out_of_range_raises)
 torque=100 and wear=280 together must raise ValueError. ... ok
 test_old_gap_torque_150_raises (test_step6_reference_and_ui.TestT09bBoundaryEnforcement.test_old_gap_torque_150_raises)
@@ -61,6 +65,6 @@ test_ui_evidence_files_exist (test_step6_reference_and_ui.TestT11StreamlitUIVeri
 Confirm that manual screenshot evidence files are present on disk. ... ok
 System.Management.Automation.RemoteException
 ----------------------------------------------------------------------
-Ran 33 tests in 0.088s
+Ran 37 tests in 0.101s
 System.Management.Automation.RemoteException
 OK
