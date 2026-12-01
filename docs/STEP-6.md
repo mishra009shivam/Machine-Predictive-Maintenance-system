@@ -85,12 +85,12 @@ test_wear_nan_raises (test_step6_reference_and_ui.TestT10NaNInf.test_wear_nan_ra
 test_wear_inf_raises (test_step6_reference_and_ui.TestT10NaNInf.test_wear_inf_raises)
 ... ok
 ----------------------------------------------------------------------
-Ran 33 tests in 0.206s
+Ran 37 tests in 0.101s
 
 OK
 ```
 
-*Summary:* **33 tests run, 0 failures, 0 errors, status OK.**
+*Summary:* **37 tests run, 0 failures, 0 errors, status OK.** *(See [`docs/evidence/step6/unittest-output.txt`](evidence/step6/unittest-output.txt) for the full 37-test log, including `tests/test_step6_comprehensive.py` and `tests/reference_fuzzy_oracle.py`.)*
 
 *Evidence Log File:* [`docs/evidence/step6/unittest-output.txt`](evidence/step6/unittest-output.txt)
 
@@ -179,7 +179,9 @@ The Streamlit application (`app.py`) already enforced these caps at the UI layer
 
 2. **T09 (Revised):** The former self-repeatability test (calling `predict()` twice and comparing the two calls) has been replaced by an independent reference comparison. Expected values are pre-loaded from [`data/fixtures/step6_reference_cases.json`](../data/fixtures/step6_reference_cases.json) — a fixture whose values were established from manual UI screenshots before the test was written.  The test does **not** generate expected values by calling the pipeline during the test.
 
-3. **T09b, T10, T11:** New tests in [`tests/test_step6_reference_and_ui.py`](../tests/test_step6_reference_and_ui.py) address faculty-feedback requirements: boundary enforcement, NaN/Inf rejection, and UI-verification documentation.
+3. **T09b, T10, T11, and Comprehensive Parity Suite:**
+   - [`tests/test_step6_reference_and_ui.py`](../tests/test_step6_reference_and_ui.py): boundary enforcement (`80.0`/`260.0` pass, `80.1`/`260.1`/`150`/`300` raise `ValueError`), `NaN`/`Inf` rejection, and `AppTest` limitation + screenshot existence (`T11`).
+   - [`tests/reference_fuzzy_oracle.py`](../tests/reference_fuzzy_oracle.py) & [`tests/test_step6_comprehensive.py`](../tests/test_step6_comprehensive.py): independent pure-Python Mamdani fuzzy oracle (`LOW`, `MEDIUM`, `HIGH`, `URGENT`, overlap, lower boundary), end-to-end ANN-to-fuzzy parity across 4 Step 4 CSV rows (`1`, `10`, `500`, `1091`), corrupted-file/invalid-JSON recovery, and 11-rule grid coverage (`R1`–`R11` all fire).
 
 ---
 
