@@ -1,4 +1,4 @@
-﻿test_t07_missing_ann_model_file (test_model_availability.TestModelAvailability.test_t07_missing_ann_model_file)
+test_t07_missing_ann_model_file (test_model_availability.TestModelAvailability.test_t07_missing_ann_model_file)
 T07: Verify FileNotFoundError when ANN weights file is nonexistent. ... ok
 test_t07_missing_normalization_file (test_model_availability.TestModelAvailability.test_t07_missing_normalization_file)
 T07 Subtest: Verify FileNotFoundError when norm_params.json is nonexistent. ... ok
