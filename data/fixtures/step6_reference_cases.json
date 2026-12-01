@@ -1,0 +1,55 @@
+{
+  "_description": "Historical manual regression cases for Step 6 pipeline and UI verification.",
+  "_source_type": "historical_application_outputs",
+  "_note": "These values were recorded from earlier manual UI screenshots (UI-02 and UI-03). They are historical application outputs for regression checking, NOT independently generated ground truth. Independent ANN ground truth is tested directly against data/reports/step4_test_paired_predictions.csv.",
+  "normal": {
+    "inputs": {
+      "product_type": "L",
+      "air_temp_K": 300.0,
+      "process_temp_K": 310.0,
+      "rotational_speed_rpm": 1500.0,
+      "torque_Nm": 40.0,
+      "tool_wear_min": 20.0
+    },
+    "expected": {
+      "fault_probability": 0.0216,
+      "severity_index": 15.53,
+      "priority": "LOW"
+    },
+    "tolerance": {
+      "fault_probability": 0.0001,
+      "severity_index": 0.01
+    },
+    "ui_evidence": "docs/evidence/step6/UI-02-normal-prediction.png",
+    "ui_displayed": {
+      "fault_probability_pct": "2.16%",
+      "severity_index_display": "15.53/100",
+      "priority": "LOW"
+    }
+  },
+  "urgent": {
+    "inputs": {
+      "product_type": "M",
+      "air_temp_K": 304.0,
+      "process_temp_K": 314.0,
+      "rotational_speed_rpm": 1200.0,
+      "torque_Nm": 80.0,
+      "tool_wear_min": 260.0
+    },
+    "expected": {
+      "fault_probability": 0.9999,
+      "severity_index": 84.47,
+      "priority": "URGENT"
+    },
+    "tolerance": {
+      "fault_probability": 0.0001,
+      "severity_index": 0.01
+    },
+    "ui_evidence": "docs/evidence/step6/UI-03-urgent-prediction.png",
+    "ui_displayed": {
+      "fault_probability_pct": "99.99%",
+      "severity_index_display": "84.47/100",
+      "priority": "URGENT"
+    }
+  }
+}
