@@ -61,7 +61,7 @@
 
 ## Slide 7 — App and Test Evidence
 - **Streamlit Product V1 (`app.py`):** Launch with `streamlit run app.py`. Displays separate ANN threshold banner (`0.50`), Severity Index (`0–100`), Priority badge, recommendation, and fired rules.
-- **Fresh-Copy Unit Tests (`data/reports/step7_fresh_check.txt`):** `python -m unittest discover -s tests -v` — **18 tests passed** (`OK`). *(Note: `pip` blocked by Windows AppLocker in fresh-copy check.)*
+- **Automated Unit Tests (`python -m unittest discover -s tests -v`):** **37 tests passed** (`0` failures, `0` errors) — covers `BOUNDS` alignment (`0–80` Nm, `0–260` min), independent pure-Python fuzzy oracle, ANN-to-fuzzy parity, invalid/NaN/Inf rejection, missing/corrupted file recovery, 11-rule coverage, and Step 1 contract. *(Note: `AppTest`/`Playwright` automated browser UI testing was not completed; `pip` blocked by Windows AppLocker.)*
 - **Suggested Screenshots:**
   - Normal (`2.16%`, `15.53/100`, `LOW`): `docs/evidence/step5/02-normal-prediction.png` or `docs/evidence/step6/UI-02-normal-prediction.png`
   - Urgent (`99.82%` / `99.99%`, `84.47/100`, `URGENT`): `docs/evidence/step5/03-urgent-prediction.png` or `docs/evidence/step6/UI-03-urgent-prediction.png`
@@ -72,5 +72,9 @@
 ## Slide 8 — Conclusion and Contributions
 - **Conclusion:** Pure NumPy hybrid ANN + Mamdani Fuzzy system provides high failure recall (`91.18%`) with transparent rule-based severity/priority.
 - **Limitations:** Synthetic AI4I 2020 data, no vibration sensor, educational prototype (not IEC 61508 / SIL certified), high ANN false-positive count (`231` FP).
-- **Team Contributions:** Shivam Mishra (technical implementation, experimental analysis, report preparation per `docs/STEP-4.md`); Anuj, Ayush, Siddharth (confirm exact roles before finalizing).
+- **Team Contributions:**
+  - **Shivam Mishra (`24SCSE1410300`):** Technical development and integration, ANN/FIS integration, prediction pipeline, experimental analysis, and project coordination.
+  - **Anuj (`24SCSE1410143`):** Application testing and verification, including manual Streamlit normal and urgent scenario checks.
+  - **Ayush Kumar (`24SCSE1410025`):** Evidence collection and organization, including UI screenshots and supporting records.
+  - **Siddharth Anand (`24SCSE1410115`):** Testing documentation and validation, including test case review and documentation.
 
