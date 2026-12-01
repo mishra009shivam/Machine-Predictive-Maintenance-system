@@ -130,21 +130,36 @@ class TestPredictionPipeline(unittest.TestCase):
         self.assertIn(res2["priority"], {"HIGH", "URGENT"})
         self.assertGreater(len(res2["fired_rules"]), 0)
 
-        # Subtest: Out-of-fuzzy-universe behavior (> 80 Nm or > 260 min)
-        # Documents that values beyond the fuzzy universe trigger the safe fallback severity (50.0 -> MEDIUM)
-        inputs_out_of_universe = {
+        # Subtest: inputs at the exact upper boundary of the fuzzy universe must
+        # still be accepted (they are the max valid values, not out-of-range).
+        # torque_Nm=80.0 and tool_wear_min=260.0 are the new BOUNDS upper limits.
+        inputs_at_upper_bound = {
             "product_type": "H",
             "air_temp_K": 350.0,
             "process_temp_K": 350.0,
             "rotational_speed_rpm": 5000.0,
-            "torque_Nm": 150.0,
-            "tool_wear_min": 300.0,
+            "torque_Nm": 80.0,
+            "tool_wear_min": 260.0,
         }
-        res_fallback = self.pipeline.predict(**inputs_out_of_universe)
-        self.assert_prediction_structure(res_fallback)
-        self.assertEqual(res_fallback["severity_index"], 50.0)
-        self.assertEqual(res_fallback["priority"], "MEDIUM")
-        self.assertEqual(len(res_fallback["fired_rules"]), 0)
+        res_at_bound = self.pipeline.predict(**inputs_at_upper_bound)
+        self.assert_prediction_structure(res_at_bound)
+        # At maximum stress, the ANN output is high and rules should fire.
+        self.assertIn(res_at_bound["priority"], {"HIGH", "URGENT"})
+        self.assertGreater(len(res_at_bound["fired_rules"]), 0)
+
+        # Subtest: inputs just above the fuzzy universe (now rejected by BOUNDS)
+        # must raise ValueError — no silent fallback to severity 50 / MEDIUM.
+        with self.assertRaises(ValueError, msg="torque_Nm=80.1 must raise ValueError"):
+            self.pipeline.predict(
+                product_type="H", air_temp_K=350.0, process_temp_K=350.0,
+                rotational_speed_rpm=5000.0, torque_Nm=80.1, tool_wear_min=260.0
+            )
+
+        with self.assertRaises(ValueError, msg="tool_wear_min=260.1 must raise ValueError"):
+            self.pipeline.predict(
+                product_type="H", air_temp_K=350.0, process_temp_K=350.0,
+                rotational_speed_rpm=5000.0, torque_Nm=80.0, tool_wear_min=260.1
+            )
 
     # â”€â”€ T04: Out-of-Range Inputs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     def test_t04_out_of_range_inputs(self):
@@ -166,9 +181,9 @@ class TestPredictionPipeline(unittest.TestCase):
             ("rotational_speed_rpm", -10.0),   # Below 0.0
             ("rotational_speed_rpm", 5500.0),  # Above 5000.0
             ("torque_Nm", -5.0),         # Below 0.0
-            ("torque_Nm", 160.0),        # Above 150.0
+            ("torque_Nm", 80.1),         # Above 80.0 (fuzzy universe limit)
             ("tool_wear_min", -1.0),     # Below 0.0
-            ("tool_wear_min", 310.0),    # Above 300.0
+            ("tool_wear_min", 260.1),    # Above 260.0 (fuzzy universe limit)
         ]
 
         for field, invalid_val in out_of_range_cases:
@@ -265,33 +280,104 @@ class TestPredictionPipeline(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.pipeline.predict(**test_inputs)
 
-    # â”€â”€ T09: Direct Pipeline Consistency Test â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    def test_t09_pipeline_consistency(self):
+    # -- T09: Independent ANN Reference & Historical Fuzzy Regression -----------
+    def test_t09_independent_ann_reference(self):
         """
-        T09: Verify repeatability and consistency across identical invocations.
-        Compares multiple calls with identical inputs to verify deterministic results.
+        T09a: Verify pipeline ANN probability and binary prediction against
+        independently saved Step 4 results in data/reports/step4_test_paired_predictions.csv.
+
+        Reads actual input columns from the CSV for split_row_idx 1 and 1091.
         """
-        test_inputs = {
-            "product_type": "M",
-            "air_temp_K": 301.0,
-            "process_temp_K": 311.0,
-            "rotational_speed_rpm": 1400.0,
-            "torque_Nm": 48.0,
-            "tool_wear_min": 130.0,
-        }
+        import csv
+        import os
 
-        res_a = self.pipeline.predict(**test_inputs)
-        res_b = self.pipeline.predict(**test_inputs)
+        csv_path = os.path.join(
+            os.path.dirname(__file__), "..", "data", "reports", "step4_test_paired_predictions.csv"
+        )
+        target_rows = {}
+        with open(csv_path, "r", newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                idx = int(float(row["split_row_idx"]))
+                if idx in (1, 1091):
+                    target_rows[idx] = row
 
-        # Compare numeric outputs within tight floating-point tolerance
-        self.assertAlmostEqual(res_a["fault_probability"], res_b["fault_probability"], places=6)
-        self.assertAlmostEqual(res_a["severity_index"], res_b["severity_index"], places=4)
+        self.assertEqual(set(target_rows.keys()), {1, 1091}, "Expected split_row_idx 1 and 1091 in Step 4 CSV")
 
-        # Exact string/categorical matches
-        self.assertEqual(res_a["priority"], res_b["priority"])
-        self.assertEqual(res_a["recommendation"], res_b["recommendation"])
-        self.assertEqual(res_a["fuzzy_explanation"], res_b["fuzzy_explanation"])
-        self.assertEqual(len(res_a["fired_rules"]), len(res_b["fired_rules"]))
+        for idx in (1, 1091):
+            row = target_rows[idx]
+            if float(row["Type_M"]) == 1.0:
+                product_type = "M"
+            elif float(row["Type_H"]) == 1.0:
+                product_type = "H"
+            else:
+                product_type = "L"
+
+            with self.subTest(split_row_idx=idx):
+                result = self.pipeline.predict(
+                    product_type=product_type,
+                    air_temp_K=float(row["Air temperature [K]"]),
+                    process_temp_K=float(row["Process temperature [K]"]),
+                    rotational_speed_rpm=float(row["Rotational speed [rpm]"]),
+                    torque_Nm=float(row["Torque [Nm]"]),
+                    tool_wear_min=float(row["Tool wear [min]"]),
+                )
+                expected_prob = float(row["ann_probability"])
+                expected_pred = int(float(row["ann_prediction"]))
+                actual_pred = int(result["fault_probability"] >= 0.50)
+
+                self.assertAlmostEqual(
+                    result["fault_probability"],
+                    expected_prob,
+                    delta=1e-4,
+                    msg=f"[split_row_idx={idx}] ANN probability mismatch",
+                )
+                self.assertEqual(
+                    actual_pred,
+                    expected_pred,
+                    msg=f"[split_row_idx={idx}] ANN binary prediction mismatch",
+                )
+
+    def test_t09_fuzzy_historical_regression(self):
+        """
+        T09b: Verify pipeline outputs against historical manual UI regression
+        cases saved in data/fixtures/step6_reference_cases.json.
+
+        Note: These are historical application outputs from manual UI screenshots
+        (UI-02 and UI-03), NOT independently generated ground truth.
+        """
+        import json
+        import os
+
+        fixture_path = os.path.join(
+            os.path.dirname(__file__), "..", "data", "fixtures", "step6_reference_cases.json"
+        )
+        with open(fixture_path, "r", encoding="utf-8") as f:
+            fixture = json.load(f)
+
+        for case_name, case in fixture.items():
+            if case_name.startswith("_"):
+                continue
+            with self.subTest(case=case_name):
+                result = self.pipeline.predict(**case["inputs"])
+                tol = case["tolerance"]
+                self.assertAlmostEqual(
+                    result["fault_probability"],
+                    case["expected"]["fault_probability"],
+                    delta=tol["fault_probability"],
+                    msg=f"[{case_name}] fault_probability mismatch",
+                )
+                self.assertAlmostEqual(
+                    result["severity_index"],
+                    case["expected"]["severity_index"],
+                    delta=tol["severity_index"],
+                    msg=f"[{case_name}] severity_index mismatch",
+                )
+                self.assertEqual(
+                    result["priority"],
+                    case["expected"]["priority"],
+                    msg=f"[{case_name}] priority mismatch",
+                )
 
 
 if __name__ == "__main__":

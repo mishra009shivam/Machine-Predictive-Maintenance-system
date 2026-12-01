@@ -53,12 +53,17 @@ NORM_PARAMS_PATH: str = os.path.join("data", "processed", "norm_params.json")
 VALID_PRODUCT_TYPES: set = {"L", "M", "H"}
 
 # Physical validation boundaries for inputs
+# torque_Nm and tool_wear_min are aligned with the fuzzy-logic membership
+# universe: [0, 80] Nm and [0, 260] min respectively.  Values outside these
+# ranges are unsupported by the fuzzy engine and must be rejected before the
+# fuzzy step so that callers receive a clear error rather than a silent
+# fallback to severity 50 / MEDIUM.
 BOUNDS = {
     "air_temp_K":           (250.0, 350.0),
     "process_temp_K":       (250.0, 350.0),
     "rotational_speed_rpm": (0.0,   5000.0),
-    "torque_Nm":            (0.0,   150.0),
-    "tool_wear_min":        (0.0,   300.0),
+    "torque_Nm":            (0.0,    80.0),   # aligned with fuzzy universe [0, 80]
+    "tool_wear_min":        (0.0,   260.0),   # aligned with fuzzy universe [0, 260]
 }
 
 
@@ -83,8 +88,8 @@ def validate_inputs(
     air_temp_K           : float — Air temperature in Kelvin [250.0, 350.0]
     process_temp_K       : float — Process temperature in Kelvin [250.0, 350.0]
     rotational_speed_rpm : float — Spindle rotational speed [0.0, 5000.0]
-    torque_Nm            : float — Spindle torque in Nm [0.0, 150.0]
-    tool_wear_min        : float — Cumulative tool wear in minutes [0.0, 300.0]
+    torque_Nm            : float — Spindle torque in Nm [0.0, 80.0]  (fuzzy universe limit)
+    tool_wear_min        : float — Cumulative tool wear in minutes [0.0, 260.0]  (fuzzy universe limit)
 
     Returns
     -------

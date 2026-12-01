@@ -45,16 +45,25 @@ class TestStep1Contract(unittest.TestCase):
                 self.assertEqual(check_fuzzy_universe_notes(res), [])
 
     def test_s1_02_boundary_inputs_and_fuzzy_gap_note(self):
-        """S1-02: Lower, fuzzy-upper, and pipeline-BOUNDS upper boundaries pass."""
+        """S1-02: Lower and upper BOUNDS boundaries pass; former gap inputs now rejected.
+
+        After aligning BOUNDS with the fuzzy universe, torque_Nm and tool_wear_min
+        both have [0, 80] and [0, 260] as their limits.  The former 'pipeline-BOUNDS
+        upper' values (150 Nm, 300 min) are now outside BOUNDS and must raise ValueError.
+        """
         lower = validate_step1_inputs("L", 250.0, 250.0, 0.0, 0.0, 0.0)
         self.assertEqual(lower["torque_Nm"], 0.0)
 
         fuzzy_upper = validate_step1_inputs("M", 304.0, 314.0, 1200.0, 80.0, 260.0)
         self.assertEqual(check_fuzzy_universe_notes(fuzzy_upper), [])
 
-        pipeline_upper = validate_step1_inputs("H", 350.0, 350.0, 5000.0, 150.0, 300.0)
-        notes = check_fuzzy_universe_notes(pipeline_upper)
-        self.assertEqual(len(notes), 2)
+        # Former gap inputs: torque=150, wear=300 are now outside BOUNDS.
+        # They must raise ValueError rather than return with fuzzy notes.
+        with self.assertRaises(ValueError, msg="torque_Nm=150.0 must raise ValueError after BOUNDS alignment"):
+            validate_step1_inputs("H", 350.0, 350.0, 5000.0, 150.0, 260.0)
+
+        with self.assertRaises(ValueError, msg="tool_wear_min=300.0 must raise ValueError after BOUNDS alignment"):
+            validate_step1_inputs("H", 350.0, 350.0, 5000.0, 80.0, 300.0)
 
     def test_s1_03_missing_values_rejected(self):
         """S1-03 (Expected Rejection): Missing/None/empty inputs raise ValueError."""
