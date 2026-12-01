@@ -176,7 +176,8 @@ Verified in `src/compare_baseline.py` and `docs/STEP-4.md`:
 
 - **Step 1 Contract Tests:** `tests/test_step1_contract.py` (8 tests, `docs/evidence/step1/step1-test-output.txt`).
 - **Historical Step 6 Evidence (committed `9990eee`):** 10 `unittest` cases (`docs/evidence/step6/unittest-output.txt`) and manual UI screenshots (`docs/evidence/step5/*.png`, `docs/evidence/step6/UI-01`–`UI-05.png`).
-- **Step 6 Revision Status:** Postponed by user decision; its 7 uncommitted changes remain in the original workspace and are not part of this Step 7 worktree.
+- **Automated Unit Tests (`python -m unittest discover -s tests -v`):** **37 tests passed** (`0` failures, `0` errors, `docs/evidence/step6/unittest-output.txt`), covering Step 1 contract (`8` tests), aligned `0–80` Nm / `0–260` min `BOUNDS`, independent pure-Python Mamdani fuzzy oracle (`tests/reference_fuzzy_oracle.py`), ANN-to-fuzzy parity (`tests/test_step6_comprehensive.py`), corrupted-file recovery, and 11-rule coverage.
+- **Step 6 Completion:** Earlier postponed during initial Step 7 drafting, Step 6 was subsequently completed (`14f4ad0`) and merged into `main` at `ecd6f60`. Manual UI screenshots (`UI-01`–`UI-05`) are preserved; automated browser/DOM UI testing (`AppTest`/`Playwright`) was not completed.
 
 ---
 
@@ -191,7 +192,7 @@ Verified in `src/compare_baseline.py` and `docs/STEP-4.md`:
 
 ## 19. Conclusion & Future Scope
 
-SC08 demonstrates an end-to-end, pure NumPy hybrid ANN + Mamdani Fuzzy predictive maintenance pipeline with fair baseline comparison and an explainable Streamlit UI. Future work includes threshold calibration, real industrial sensor validation, and completing the postponed Step 6 `BOUNDS` alignment.
+SC08 demonstrates an end-to-end, pure NumPy hybrid ANN + Mamdani Fuzzy predictive maintenance pipeline with fair baseline comparison, aligned `0–80` Nm / `0–260` min `BOUNDS`, `37/37` passing unit tests, and an explainable Streamlit UI. Future work includes threshold calibration, real industrial sensor validation, and automated browser UI testing.
 
 ---
 
