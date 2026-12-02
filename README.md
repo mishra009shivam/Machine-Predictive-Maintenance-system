@@ -87,7 +87,7 @@
 │   └── reports/               # Step 3 & Step 4 CSV/MD reports
 ├── results/                   # ann_weights.npz, metrics.json, figures, plots
 ├── tests/                     # Unit tests (unittest)
-├── docs/                      # STEP-1.md, STEP-4.md, STEP-5.md, STEP-6.md, STEP-7.md, evidence/
+├── docs/                      # STEP-1.md, STEP-4.md, STEP-5.md, STEP-6.md, STEP-7.md, STEP-8.md, evidence/
 └── report/                    # final_report.md
 ```
 
@@ -136,6 +136,7 @@ python -m unittest discover -s tests -v
   - `docs/submission/SC08PRESENTATIONFINAL (1).pdf` & `docs/submission/SC08_PRESENTATION_FINAL.pptx`
 - **Final Report (Markdown):** `report/final_report.md`
 - **Step 7 Feedback Record:** `docs/STEP-7.md`
+- **Step 8 Final Demo & Handover:** `docs/STEP-8.md` (evidence in `docs/evidence/step8/`, LinkedIn draft in `docs/LINKEDIN-SHOWCASE.md`)
 - **Milestone Docs:** `docs/STEP-1.md`, `docs/STEP-4.md`, `docs/STEP-5.md`, `docs/STEP-6.md`
 - **Saved Metrics & Comparisons:** `results/metrics.json`, `data/reports/step4_comparison.csv`, `data/reports/step4_test_paired_predictions.csv`
 - **UI Screenshots:** `docs/evidence/step5/`, `docs/evidence/step6/`
