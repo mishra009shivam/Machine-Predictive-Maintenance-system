@@ -1,6 +1,7 @@
 # LinkedIn Showcase Draft — SC08 Machine Predictive Maintenance & Fault Priority System
 
-> **Note:** Do not claim clickable mentions or publish until personally posted and verified on LinkedIn. Once published, record the live post URL in `docs/STEP-8.md`.
+> **Status:** Published on 2 December 2026  
+> **Published LinkedIn Post URL:** https://lnkd.in/p/gW7J9hPa
 
 ---
 

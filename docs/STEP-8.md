@@ -72,8 +72,9 @@ Executed against `PredictiveMaintenancePipeline` (`src/prediction.py`) on commit
 - Higher false-positive count (`231`) compared to Logistic Regression (`22`) is an intentional recall-first trade-off.
 
 ## 12. LinkedIn Showcase URL
-- **Status:** Pending publication by team. Draft prepared in `docs/LINKEDIN-SHOWCASE.md`.
-- **Published URL:** *(Pending — to be added after user publishes)*
+- **Status:** Published (2 December 2026)
+- **Published URL:** https://lnkd.in/p/gW7J9hPa
+- **Post Contents:** Includes the project description, technical implementation (hybrid NumPy ANN + Mamdani Fuzzy Inference System), actual evaluation results (37/37 tests passing, ANN recall 0.9118 vs. baseline 0.8676, 231 vs. 22 false positives), team credits, faculty guide (Bipul Shahi), Galgotias University, and the public GitHub branch link (`step-8-final-demo`).
 
 ## 13. Final Handover Checklist
 - [x] `step-8-final-demo` branch created from verified `step-7-final-audit` (`e0cff70`)
@@ -83,7 +84,7 @@ Executed against `PredictiveMaintenancePipeline` (`src/prediction.py`) on commit
 - [x] `docs/STEP-8.md` and `docs/LINKEDIN-SHOWCASE.md` created
 - [x] Set B deliverables in `docs/submission/` preserved unchanged
 - [ ] User review, commit, and push of `step-8-final-demo`
-- [ ] LinkedIn showcase post published and URL recorded
+- [x] LinkedIn showcase post published and URL recorded
 
 ## 14. Portal Submission Status
 - **Authoritative Submission (Set B):** `docs/submission/` (`SC08REPORTFINAL.pdf`, `SC08_REPORT_FINAL.docx`, `SC08PRESENTATIONFINAL (1).pdf`, `SC08_PRESENTATION_FINAL.pptx`) — uploaded to faculty portal.
