@@ -26,7 +26,7 @@
 | **Step 4** | Needs Revision (7/10): disagreement counts, false-alarm explanation, cost formulas, and team member recognition needed correction. | Corrected paired disagreement counts (`4` ANN-only, `1` baseline-only, `5` both miss), explained weighted-loss false alarms, added cost equations, and recorded all 4 team members. | Commit `0f5b55a`; `docs/STEP-4.md`, `data/reports/step4_comparison.csv`, `data/reports/step4_test_paired_predictions.csv` | **Implemented & verified** (resubmitted; no formal post-revision approval record in repo) |
 | **Step 5** | Torque vs. vibration clarification, independent ANN threshold banner, and UI input caps (`80 Nm`, `260 min`). | Documented `Torque [Nm]` as mechanical load (no vibration sensor in AI4I 2020), added ANN threshold banner (`0.50`), and capped UI inputs. | Commit `56d9e62`; `app.py`, `docs/STEP-5.md`, `docs/evidence/step5/*.png` | **Completed & verified** (approved per project status) |
 | **Step 6** | Needs Revision (8.5/10): align `BOUNDS` with fuzzy support; replace T09 self-repeatability; test unsupported inputs; compare against independent reference. | Tightened `BOUNDS` (`0–80 Nm`, `0–260 min`), added pure-Python Mamdani fuzzy oracle (`tests/reference_fuzzy_oracle.py`), ANN-to-fuzzy parity (`tests/test_step6_comprehensive.py`), corrupted-file recovery, and 11-rule coverage. **37/37** `unittest` cases pass. Manual UI (`UI-01`–`UI-05`) preserved; automated browser UI (`AppTest`/`Playwright`) not completed. | `src/prediction.py`, `tests/reference_fuzzy_oracle.py`, `tests/test_step6_comprehensive.py`, `docs/STEP-6.md`, `docs/evidence/step6/unittest-output.txt` (merged into `main` at `ecd6f60`) | **Completed & verified** |
-| **Step 7** | Missing root `README.md`, consolidated final report, Step 7 feedback record, and 8-slide presentation. | Created `docs/STEP-7.md`, `report/final_report.md`, root `README.md`, and fresh-copy environment check (`data/reports/step7_fresh_check.txt`). | `docs/STEP-7.md`, `report/final_report.md`, `README.md`, `data/reports/step7_fresh_check.txt` | **Implemented (Phase 1)** — awaiting review; PDF & PPTX pending Phase 2 |
+| **Step 7** | Missing root `README.md`, consolidated final report, Step 7 feedback record, and 8-slide presentation. | Created `docs/STEP-7.md`, `report/final_report.md`, root `README.md`, `docs/PRESENTATION-CONTENT.md`, `results/step7_test_comparison.png`, and integrated final deliverables in `docs/submission/`. | `docs/STEP-7.md`, `report/final_report.md`, `README.md`, `docs/PRESENTATION-CONTENT.md`, `docs/submission/` | **Completed & verified** (prepared for portal submission) |
 
 ---
 
@@ -58,7 +58,7 @@
 
 ## 5. Final Academic Submission Deliverables
 
-The following four final deliverables are prepared in `docs/submission/` for academic submission and reference:
+The following four final deliverables (**Set B**) in `docs/submission/` are the **single authoritative final submission** and match the exact files uploaded to the faculty portal:
 
 1. `docs/submission/SC08REPORTFINAL.pdf` — Final read-only project report PDF (31 pages).
 2. `docs/submission/SC08PRESENTATIONFINAL (1).pdf` — Final read-only presentation PDF (8 pages).
