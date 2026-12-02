@@ -131,7 +131,10 @@ python -m unittest discover -s tests -v
 
 ## Reports & Evidence Paths
 
-- **Final Report:** `report/final_report.md`
+- **Authoritative Final Submission (`docs/submission/`, matching faculty portal upload):**
+  - `docs/submission/SC08REPORTFINAL.pdf` & `docs/submission/SC08_REPORT_FINAL.docx`
+  - `docs/submission/SC08PRESENTATIONFINAL (1).pdf` & `docs/submission/SC08_PRESENTATION_FINAL.pptx`
+- **Final Report (Markdown):** `report/final_report.md`
 - **Step 7 Feedback Record:** `docs/STEP-7.md`
 - **Milestone Docs:** `docs/STEP-1.md`, `docs/STEP-4.md`, `docs/STEP-5.md`, `docs/STEP-6.md`
 - **Saved Metrics & Comparisons:** `results/metrics.json`, `data/reports/step4_comparison.csv`, `data/reports/step4_test_paired_predictions.csv`
