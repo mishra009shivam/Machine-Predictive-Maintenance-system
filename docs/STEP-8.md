@@ -83,10 +83,7 @@ Executed against `PredictiveMaintenancePipeline` (`src/prediction.py`) on commit
 - [x] Step 8 evidence organized in `docs/evidence/step8/`
 - [x] `docs/STEP-8.md` and `docs/LINKEDIN-SHOWCASE.md` created
 - [x] Set B deliverables in `docs/submission/` preserved unchanged
-- [ ] User review, commit, and push of `step-8-final-demo`
 - [x] LinkedIn showcase post published and URL recorded
 
-## 14. Portal Submission Status
-- **Authoritative Submission (Set B):** `docs/submission/` (`SC08REPORTFINAL.pdf`, `SC08_REPORT_FINAL.docx`, `SC08PRESENTATIONFINAL (1).pdf`, `SC08_PRESENTATION_FINAL.pptx`) — uploaded to faculty portal.
-- **Faculty Approval:** Pending faculty evaluation.
+
 
