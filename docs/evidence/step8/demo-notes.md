@@ -23,7 +23,7 @@ See `demo-scenarios-output.txt` for exact JSON outputs:
 
 ## 2. Baseline vs. ANN Comparison
 - **ANN Recall:** `0.9118` (62 / 68 failures caught)
-- **Baseline (Logistic Regression) Recall:** `0.8676` (59 / 68 failures caught)
+- **Fixed-Rule Baseline (Matzka 2020: `HDF OR PWF OR TWF OR OSF`) Recall:** `0.8676` (59 / 68 failures caught)
 - **ANN False Positives:** `231`
 - **Baseline False Positives:** `22`
 - **Trade-off:** The ANN catches 3 additional failures (+4.42% recall) at the cost of 209 more false-positive alerts, which is an intentional safety-first trade-off mitigated by the Mamdani fuzzy severity layer.

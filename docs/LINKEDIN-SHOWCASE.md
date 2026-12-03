@@ -17,7 +17,7 @@ We built an end-to-end **NumPy Artificial Neural Network (ANN) + Mamdani Fuzzy I
 
 ### Key Test Results & Trade-Offs
 - **37 / 37** automated unit & contract tests passing (`python -m unittest discover -s tests -v`).
-- **ANN Recall:** `0.9118` vs. Logistic Regression Baseline `0.8676` (+4.42% more failures caught).
+- **ANN Recall:** `0.9118` vs. Fixed-Rule Baseline (Matzka 2020) `0.8676` (+4.42% more failures caught).
 - **Recall vs. False-Positive Trade-Off:** The ANN produces `231` false positives compared to `22` for the baseline—an intentional safety-first choice where the Mamdani fuzzy layer helps operators triage severity rather than blindly halting production.
 
 ### Team & Mentorship

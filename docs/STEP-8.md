@@ -20,12 +20,12 @@
 - **OS:** Windows (`Microsoft Windows NT 10.0.26200.0`)
 - **Python:** `Python 3.14.7`
 - **Key Packages:** `streamlit==1.64.0`, `numpy==2.5.2`, `pandas==3.0.5`, `scikit-learn==1.9.1`
-- **Full record:** [environment-info.txt](file:///D:/COURSES/Project/SC08-Step7-worktree/docs/evidence/step8/environment-info.txt)
+- **Full record:** [environment-info.txt](https://github.com/mishra009shivam/Machine-Predictive-Maintenance-system/blob/step-8-final-demo/docs/evidence/step8/environment-info.txt)
 
 ## 5. Test Command & Actual Test Results
 - **Command:** `python -m unittest discover -s tests -v`
 - **Result:** `Ran 37 tests in 0.101s` — **OK** (37 passed, 0 failed, 0 skipped)
-- **Full output:** [unittest-output.txt](file:///D:/COURSES/Project/SC08-Step7-worktree/docs/evidence/step8/unittest-output.txt)
+- **Full output:** [unittest-output.txt](https://github.com/mishra009shivam/Machine-Predictive-Maintenance-system/blob/step-8-final-demo/docs/evidence/step8/unittest-output.txt)
 
 ## 6. Demonstration Scenarios & Actual Outcomes
 Executed against `PredictiveMaintenancePipeline` (`src/prediction.py`) on commit `e0cff70`:
@@ -37,7 +37,7 @@ Executed against `PredictiveMaintenancePipeline` (`src/prediction.py`) on commit
 | **3. Boundary** | `M`, `300`, `310`, `1500`, `40`, `260` | `0.8222` (82.22%) | `84.47` | `URGENT` |
 | **4. Invalid Input** | `M`, `300`, `310`, `1500`, `85`, `20` | `ValueError: Input 'torque_Nm' value 85.0 is out of valid physical range [0.0, 80.0].` | — | — |
 
-- **Full output:** [demo-scenarios-output.txt](file:///D:/COURSES/Project/SC08-Step7-worktree/docs/evidence/step8/demo-scenarios-output.txt)
+- **Full output:** [demo-scenarios-output.txt](https://github.com/mishra009shivam/Machine-Predictive-Maintenance-system/blob/step-8-final-demo/docs/evidence/step8/demo-scenarios-output.txt)
 
 ## 7. Screenshot & Video Evidence Paths
 - **Step 8 Evidence Directory:** `docs/evidence/step8/`
@@ -54,7 +54,7 @@ Executed against `PredictiveMaintenancePipeline` (`src/prediction.py`) on commit
 
 ## 9. Baseline Comparison & False-Positive / False-Negative Trade-off
 - **ANN Recall:** `0.9118` (62 / 68 failures detected) | **False Positives:** `231`
-- **Baseline (Logistic Regression) Recall:** `0.8676` (59 / 68 failures detected) | **False Positives:** `22`
+- **Fixed-Rule Baseline (Matzka 2020: `HDF OR PWF OR TWF OR OSF`) Recall:** `0.8676` (59 / 68 failures detected) | **False Positives:** `22`
 - **Operational Trade-off:** In predictive maintenance, missed failures (false negatives) risk catastrophic machine damage and downtime. The ANN prioritizes higher recall (+4.42% over baseline), while the Mamdani fuzzy layer contextualizes alerts with physical torque and tool wear so operators can triage `LOW`/`MEDIUM` alerts without unnecessary emergency shutdowns.
 
 ## 10. Team Contributions & Demonstration Responsibilities
@@ -69,7 +69,7 @@ Executed against `PredictiveMaintenancePipeline` (`src/prediction.py`) on commit
 ## 11. Known Limitations & Unresolved Issues
 - Automated Streamlit UI browser testing (`chrome_devtools` MCP / `AppTest` visual capture) is not automated; UI verification relies on manual screenshots (`docs/evidence/step6/`).
 - Model is trained offline on the AI4I 2020 dataset without live PLC/IoT streaming ingestion.
-- Higher false-positive count (`231`) compared to Logistic Regression (`22`) is an intentional recall-first trade-off.
+- Higher false-positive count (`231`) compared to the Matzka (2020) fixed-rule baseline (`22`) is an intentional recall-first trade-off.
 
 ## 12. LinkedIn Showcase URL
 - **Status:** Published (2 December 2026)
